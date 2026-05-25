@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+.env
+.env.*
+.DS_Store
+
+# 防止误提交密钥与本地数据
+config.yaml
+config.yml
+*.db
+*.sqlite
+*.sqlite3
+*.key
+*.pem
