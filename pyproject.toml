@@ -3,6 +3,8 @@ name = "tushare-cli"
 version = "0.1.0"
 description = "Tushare Pro 数据 CLI，面向 LLM Agent 友好"
 requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Maifeng", email = "maifeng@bytedance.com" }]
 dependencies = [
     "click>=8.1",
     "pydantic>=2.0",
