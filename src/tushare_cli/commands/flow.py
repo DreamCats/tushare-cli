@@ -1,4 +1,4 @@
-"""资金流向：个股、板块、行业、大盘、沪深港通."""
+"""资金流向：个股、板块、行业、概念、大盘、沪深港通."""
 
 from __future__ import annotations
 
@@ -126,6 +126,31 @@ def industry_ths(
         fields=(
             "ts_code,trade_date,industry,lead_stock,close,pct_change,"
             "company_num,pct_change_stock,close_price,net_buy_amount,net_sell_amount,net_amount"
+        ),
+    )
+    emit(rows, json_output)
+
+
+def concept_ths(
+    ts_code: str | None,
+    trade_date: str | None,
+    start_date: str | None,
+    end_date: str | None,
+    json_output: bool,
+) -> None:
+    """概念资金流向 - 同花顺（moneyflow_cnt_ths）."""
+    rows = call(
+        "moneyflow_cnt_ths",
+        params={
+            "ts_code": ts_code,
+            "trade_date": trade_date,
+            "start_date": start_date,
+            "end_date": end_date,
+        },
+        fields=(
+            "trade_date,ts_code,name,lead_stock,close_price,pct_change,"
+            "industry_index,company_num,pct_change_stock,net_buy_amount,"
+            "net_sell_amount,net_amount"
         ),
     )
     emit(rows, json_output)

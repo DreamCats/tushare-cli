@@ -1,7 +1,7 @@
 # Tushare Pro 积分权限对应表
 
 > 抓取自 https://tushare.pro/document/1?doc_id=290（2026-05-24）
-> 本仓库当前账号积分：**5000**
+> 本仓库当前账号积分：**7000**；2026-07-15 已在线验证 6000 分接口
 
 ## 一、总览：两种权限模式
 
@@ -23,6 +23,8 @@ Tushare 的接口权限分两类：
 | 15000+ | 500 | 特色数据无总量限制 | 特色数据专属权限 | 1500 |
 
 **注**：以上为个人捐助价；公司机构费用为 10 倍。
+
+当前 7000 积分仍处于 5000+ 的调用频次档，同时满足单接口标注为 6000 积分的权限门槛。
 
 ---
 
@@ -59,7 +61,7 @@ Tushare 的接口权限分两类：
 
 ---
 
-## 四、对当前账号（5000 积分）的结论
+## 四、对当前账号（7000 积分）的结论
 
 ### 可调用 ✅
 
@@ -75,6 +77,19 @@ Tushare 的接口权限分两类：
 - 全部债券/可转债日频
 - 全部宏观经济：Shibor/LPR、GDP/CPI/PPI、货币供应、社融、PMI
 - 外汇日线、上海黄金现货
+
+### 收盘统计接口实测（2026-07-15）
+
+| 接口 | CLI 命令 | 实测返回 |
+|---|---|---:|
+| `daily` | `bar daily --trade-date 20260715` | 5525 |
+| `daily_basic` | `bar metrics --trade-date 20260715` | 5525 |
+| `limit_list_d` | `tops limit --trade-date 20260715` | 124 |
+| `index_daily` | `index daily 000001.SH --start 20260715 --end 20260715` | 1 |
+| `moneyflow_mkt_dc` | `flow market --trade-date 20260715` | 1 |
+| `moneyflow_ind_ths` | `flow industry-ths --trade-date 20260715` | 90 |
+| `moneyflow_ind_dc` | `flow industry-dc --trade-date 20260715` | 1022 |
+| `moneyflow_cnt_ths` | `flow concept-ths --trade-date 20260715` | 382 |
 
 ### 不能调用 ❌（需要单独购买或更高积分）
 

@@ -43,7 +43,7 @@ def main(
       stock   股票基础（list / info / calendar）
       bar     行情（daily / weekly / monthly / adj / metrics）
       fina    财务（income / bs / cf / indicator / forecast / express ...）
-      flow    资金流（stock / stock-dc / stock-ths / market / industry-* / hsgt）
+      flow    资金流（stock / market / industry-* / concept-ths / hsgt）
       tops    龙虎榜与涨跌停（daily / inst / limit / step / strongest）
       concept 概念板块（dc-list / dc-members / ths-list / ths-members / hot-*）
       index   指数（basic / daily / weekly / monthly / weight / sw / ci ...）
@@ -57,6 +57,7 @@ def main(
     示例：
       tushare stock list --exchange SSE --limit 10
       tushare bar daily 600519.SH --start 20240101 --end 20241231
+      tushare bar daily --trade-date 20260715
       tushare fina indicator 600519.SH --period 20231231
       tushare flow market --start 20251101 --end 20251130
       tushare --json bar daily 600519.SH --start 20251001
@@ -244,20 +245,31 @@ def bar() -> None:
 
 
 @bar.command("daily")
-@click.argument("ts_code", type=STOCK)
+@click.argument("ts_code", required=False, type=STOCK)
+@click.option("--trade-date", help="交易日 YYYYMMDD；不传股票时返回全市场")
 @click.option("--start", "start_date", help="起始日期 YYYYMMDD")
 @click.option("--end", "end_date", help="结束日期 YYYYMMDD")
 @click.pass_context
 def bar_daily(
     ctx: click.Context,
-    ts_code: str,
+    ts_code: str | None,
+    trade_date: str | None,
     start_date: str | None,
     end_date: str | None,
 ) -> None:
-    """日线行情."""
+    """日线行情；不传股票时用 --trade-date 查询全市场."""
     from tushare_cli.commands.bar import daily
 
-    daily(ts_code, start_date, end_date, ctx.obj.get("json_output", False))
+    if ts_code is None and trade_date is None:
+        raise click.UsageError("请提供 TS_CODE，或用 --trade-date 查询全市场")
+
+    daily(
+        ts_code,
+        trade_date,
+        start_date,
+        end_date,
+        ctx.obj.get("json_output", False),
+    )
 
 
 @bar.command("weekly")
@@ -497,7 +509,7 @@ def fina_disclosure(
 
 @main.group()
 def flow() -> None:
-    """资金流向：个股、板块、行业、大盘、沪深港通."""
+    """资金流向：个股、板块、行业、概念、大盘、沪深港通."""
 
 
 def _flow_period_options(f: F) -> F:
@@ -592,6 +604,25 @@ def flow_industry_ths(
     from tushare_cli.commands.flow import industry_ths
 
     industry_ths(
+        ts_code, trade_date, start_date, end_date, ctx.obj.get("json_output", False)
+    )
+
+
+@flow.command("concept-ths")
+@click.option("--ts-code", help="概念代码")
+@_flow_period_options
+@click.pass_context
+def flow_concept_ths(
+    ctx: click.Context,
+    ts_code: str | None,
+    trade_date: str | None,
+    start_date: str | None,
+    end_date: str | None,
+) -> None:
+    """概念资金流向（同花顺 moneyflow_cnt_ths）."""
+    from tushare_cli.commands.flow import concept_ths
+
+    concept_ths(
         ts_code, trade_date, start_date, end_date, ctx.obj.get("json_output", False)
     )
 

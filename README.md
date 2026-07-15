@@ -43,6 +43,12 @@ tushare stock list --exchange SSE --limit 10
 # 日线行情（贵州茅台最近一个月）
 tushare bar daily 600519.SH --start 20251024 --end 20251124
 
+# 某日全市场日线（收盘统计）
+tushare bar daily --trade-date 20260715
+
+# 同花顺概念资金流
+tushare flow concept-ths --trade-date 20260715
+
 # JSON 输出（Agent 友好）
 tushare --json stock list --limit 5
 ```

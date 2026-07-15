@@ -11,7 +11,8 @@ _DAILY_FIELDS = (
 
 
 def daily(
-    ts_code: str,
+    ts_code: str | None,
+    trade_date: str | None,
     start_date: str | None,
     end_date: str | None,
     json_output: bool,
@@ -19,7 +20,12 @@ def daily(
     """日线行情（daily）."""
     rows = call(
         "daily",
-        params={"ts_code": ts_code, "start_date": start_date, "end_date": end_date},
+        params={
+            "ts_code": ts_code,
+            "trade_date": trade_date,
+            "start_date": start_date,
+            "end_date": end_date,
+        },
         fields=_DAILY_FIELDS,
     )
     emit(rows, json_output)

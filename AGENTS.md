@@ -4,7 +4,7 @@
 
 tushare-cli 是 Tushare Pro 数据 CLI，封装 HTTP API，对 LLM Agent 友好。Python 实现，uv 管理。所有命令默认支持 `--json` 输出，便于 Agent 用 `subprocess + json.loads` 消费。
 
-当前 Tushare 账号积分：**5000**（可调用范围见 [docs/permissions.md](docs/permissions.md)）
+当前 Tushare 账号积分：**7000**（2026-07-15 已实测 6000 分资金流接口，详见 [docs/permissions.md](docs/permissions.md)）
 
 ## 架构
 
@@ -86,6 +86,7 @@ def run_tushare(cmd: str) -> dict:
 
 stocks = run_tushare("stock list --exchange SSE --limit 10")
 bars   = run_tushare("bar daily 600519.SH --start 20240101 --end 20241231")
+market = run_tushare("bar daily --trade-date 20260715")
 income = run_tushare("fina income 600519.SH --period 20231231")
 ```
 

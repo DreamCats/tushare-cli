@@ -5,7 +5,7 @@ description: 查询 Tushare Pro 数据（A 股行情/财务/资金流/龙虎榜/
 
 # tushare-cli
 
-调用 Tushare Pro 数据接口的 CLI。当前账号 5000 积分，覆盖 A 股日频行情、财务、资金流、概念板块、龙虎榜、指数、基金、可转债、期货日频、宏观经济等。
+调用 Tushare Pro 数据接口的 CLI。当前账号 7000 积分，覆盖 A 股日频行情、财务、资金流、概念板块、龙虎榜、指数、基金、可转债、期货日频、宏观经济等。
 
 ## 通用约定
 
@@ -40,7 +40,7 @@ tushare stock calendar [--start YYYYMMDD] [--end YYYYMMDD] [--exchange SSE]
 
 ### bar —— 行情
 ```bash
-tushare bar daily   TS_CODE [--start YYYYMMDD] [--end YYYYMMDD]
+tushare bar daily   [TS_CODE] [--trade-date YYYYMMDD] [--start YYYYMMDD] [--end YYYYMMDD]
 tushare bar weekly  TS_CODE [--start ...] [--end ...]
 tushare bar monthly TS_CODE [--start ...] [--end ...]
 tushare bar adj     [--ts-code TS_CODE] [--trade-date YYYYMMDD]
@@ -66,7 +66,8 @@ tushare flow stock-dc     [--ts-code ...] [--trade-date ...]   # 东财个股
 tushare flow stock-ths    [--ts-code ...] [--trade-date ...]   # 同花顺个股
 tushare flow market       [--trade-date ...]                   # 大盘资金流
 tushare flow industry-ths [--ts-code ...] [--trade-date ...]   # 同花顺行业
-tushare flow industry-dc  [--content-type ...] [--trade-date ...] # 东财行业
+tushare flow concept-ths  [--ts-code ...] [--trade-date ...]   # 同花顺概念
+tushare flow industry-dc  [--ts-code ...] [--trade-date ...]   # 东财板块
 tushare flow hsgt         [--trade-date ...]                   # 沪深港通
 ```
 
@@ -184,6 +185,8 @@ for row in bars["items"][:5]:
 | 查贵州茅台基本信息 | `tushare stock info 贵州茅台`（等价于 `600519.SH`） |
 | 查 2025 年 11 月交易日 | `tushare stock calendar --start 20251101 --end 20251130` |
 | 查茅台最近一年日线 | `tushare bar daily 600519.SH --start 20241124 --end 20251124` |
+| 查某日全市场日线 | `tushare bar daily --trade-date 20260715` |
+| 查某日同花顺概念资金流 | `tushare flow concept-ths --trade-date 20260715` |
 | 查茅台某日 PE/PB/市值 | `tushare bar metrics 600519.SH --trade-date 20251124` |
 | 查复权因子 | `tushare bar adj --ts-code 600519.SH` |
 | 查茅台 2023 年报指标 | `tushare fina indicator 600519.SH --period 20231231` |

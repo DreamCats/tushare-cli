@@ -2,8 +2,8 @@
 
 | 文件 | 内容 |
 |---|---|
-| [permissions.md](./permissions.md) | Tushare Pro 积分等级表 + 独立权限接口收费表，以及当前账号（5000 积分）的能/不能调用清单 |
-| [api-catalog.md](./api-catalog.md) | 全部 13 大类接口目录，每个接口标注 doc_id 和 5000 积分权限状态，末尾给出封装优先级建议 |
+| [permissions.md](./permissions.md) | Tushare Pro 积分等级表 + 独立权限接口收费表，以及当前账号（7000 积分）的能/不能调用清单 |
+| [api-catalog.md](./api-catalog.md) | 全部 13 大类接口目录，每个接口标注 doc_id 和当前 7000 积分权限状态，末尾给出封装优先级建议 |
 | [caching.md](./caching.md) | 缓存分层设计：短期 KV + 长期行存 + 区间补全算法 |
 | [TODO.md](./TODO.md) | 后续待办（飞书集成 / 数据落地 / 增量更新 等） |
 

@@ -2,7 +2,7 @@
 
 > 抓取自 https://tushare.pro/document/2 （2026-05-24）
 > 接口详情：将下方 `doc_id=XXX` 拼接成 `https://tushare.pro/document/2?doc_id=XXX`
-> 标记说明：✅ 5000 积分可调用 / 💰 需独立购买 / ⭐ 需 10000+ 积分（特色数据）
+> 标记说明：✅ 当前 7000 积分可调用 / 💰 需独立购买 / ⭐ 需 10000+ 积分（特色数据）
 
 ## 调用方式
 
@@ -384,12 +384,12 @@
 
 ---
 
-## 五千积分核心可用接口（推荐封装优先级）
+## 七千积分核心可用接口（推荐封装优先级）
 
 | 优先级 | 接口名 | 命令 | 用途 |
 |---|---|---|---|
 | P0 | stock_basic | `stock list` | 股票列表（缓存） |
-| P0 | daily | `bar daily` | 日线行情（最高频） |
+| P0 | daily | `bar daily` | 个股区间或按交易日查询全市场日线 |
 | P0 | daily_basic | `bar metrics` | 每日指标（PE/PB/换手等） |
 | P0 | pro_bar | `bar` | 通用行情（含复权处理） |
 | P0 | adj_factor | `bar adj` | 复权因子 |
@@ -398,6 +398,9 @@
 | P1 | forecast/express | `fina forecast/express` | 业绩预告/快报 |
 | P1 | moneyflow_dc | `flow stock` | 个股资金流 |
 | P1 | moneyflow_mkt_dc | `flow market` | 大盘资金流 |
+| P1 | moneyflow_ind_ths | `flow industry-ths` | 同花顺行业资金流 |
+| P1 | moneyflow_ind_dc | `flow industry-dc` | 东方财富板块资金流 |
+| P1 | moneyflow_cnt_ths | `flow concept-ths` | 同花顺概念资金流 |
 | P2 | top_list / top_inst | `tops daily / inst` | 龙虎榜 |
 | P2 | limit_list_d | `tops limit` | 涨跌停 |
 | P2 | dc_index / dc_member | `concept dc list/members` | 东财概念 |
